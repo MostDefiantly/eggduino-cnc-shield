@@ -1,0 +1,38 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+
+# Arduino IDE
+firmware/EggDuino/build/
+*.elf
+*.hex
+
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# AI assistant configs (user-specific, not project conventions)
+.github/copilot-instructions.md
+CLAUDE.md
+AGENTS.md
+CONVENTIONS.md
+AIDER_CONVENTIONS.md
+.cursorrules
+.cursor/
+.windsurfrules
+.clinerules
+.cline_rules
+.cline/
+.copilot/
