@@ -46,9 +46,10 @@ doesn't physically move.
 3. **Microstepping jumpers?** Install all three jumpers under each A4988 for 1/16 step mode.
 4. **Motor wiring:** Each NEMA 17 has two coil pairs. If wiring is wrong, the motor
    will buzz/vibrate but not turn. Try swapping the middle two wires of the 4-pin connector.
-5. **A4988 current limit:** The trimpot on each A4988 sets the current limit. If it's
-   set too low, motors may not have enough torque. Typical setting: 0.4-0.8V measured
-   between the trimpot and GND (corresponds to ~0.5-1.0A with typical A4988 boards).
+5. **A4988 current limit:** The trimpot on each A4988 sets the current limit.
+   For EggBot applications (low torque), target **0.2–0.3V** (Vref) which gives
+   ~0.3–0.5A motor current. Higher values (0.4V+) cause unnecessary heat.
+   See [hardware-assembly.md](../docs/hardware-assembly.md) for tuning steps.
 
 ## Motors Move Wrong Direction
 

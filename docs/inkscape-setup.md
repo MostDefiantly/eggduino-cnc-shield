@@ -1,95 +1,162 @@
-# Inkscape Extension Setup
+# Inkscape Setup Guide
 
-This guide explains how to install and configure the EggBot Inkscape extension
-to work with a CH340-based Arduino clone running EggDuino firmware.
+Complete guide to installing Inkscape, the EggBot extensions, and running your
+first plot on a CNC Shield V3 EggBot clone.
 
-## Which Inkscape Version?
+## 1. Install Inkscape 0.92.5
 
-| Version | Python | Status |
-|---------|--------|--------|
-| 0.91.x | Python 2.7 (bundled) | Works, officially supported by EggBot 2.5.0 |
-| 0.92.x | Python 2.7 (bundled) | Works, most common with these kits |
-| 1.0+ | Python 3 (system) | Requires updated extensions |
+Download the **64-bit** installer from:
+https://inkscape.org/release/inkscape-0.92.5/windows/64-bit/exe/dl/
 
-**Recommended:** Inkscape 0.92.x for maximum compatibility with existing extensions.
+> **Important:** Use version **0.92.5** specifically. Inkscape 1.0+ changed the
+> extension API to Python 3, and the EggBot extensions are written for Python 2.7
+> which is bundled with 0.92.x. Version 0.92.5 is the last release before the
+> rewrite.
 
-## Step 1: Install Inkscape
+Install with default settings.
 
-Download Inkscape 0.92.5 from https://inkscape.org/release/inkscape-0.92.5/
-or use the portable version included with your kit.
+## 2. Install CH340 Driver
 
-## Step 2: Install CH340 Driver
+If Windows doesn't auto-detect your Arduino clone:
+- Download the CH340 driver from https://www.wch-ic.com/downloads/CH341SER_EXE.html
+- Install and reboot if prompted
 
-If Windows doesn't auto-detect your Arduino clone, install the CH340 driver:
-- Download from https://www.wch-ic.com/downloads/CH341SER_EXE.html
-- Or look in your kit's software package
+Verify in **Device Manager → Ports (COM & LPT)** — you should see:
+```
+USB-SERIAL CH340 (COMx)
+```
+Note the COM port number (e.g., COM5).
 
-After installing, confirm the board appears in Device Manager under **Ports (COM & LPT)**
-as "USB-SERIAL CH340 (COMx)".
+## 3. Install EggBot Extensions
 
-## Step 3: Install EggBot Extensions
+The extensions go in your **user** Inkscape folder (no admin needed):
 
-1. Locate your Inkscape extensions folder:
-   - Windows: `C:\Program Files\Inkscape\share\extensions\`
-   - Linux: `/usr/share/inkscape/extensions/` or `~/.config/inkscape/extensions/`
-   - Portable: `<inkscape-folder>\share\extensions\`
+**Windows path:**
+```
+%APPDATA%\inkscape\extensions\
+```
+(Typically `C:\Users\<you>\AppData\Roaming\inkscape\extensions\`)
 
-2. Copy the EggBot extension files from the EggBot release into the extensions folder.
-   The key files are:
-   ```
-   eggbot.py
-   eggbot.inx
-   eggbot_conf.py
-   eggbot_scanlinux.py / eggbot_scanwin32.py
-   ebb_serial.py
-   ebb_motion.py
-   plot_utils.py
-   ```
+Create the `extensions` folder if it doesn't exist, then copy **all files** from
+this project's `inkscape-extensions/` directory into it:
 
-## Step 4: Patch ebb_serial.py for CH340 Detection
-
-The stock `ebb_serial.py` only looks for the original EBB board's USB VID:PID (`04D8:FD92`).
-Your CH340 clone uses `1A86:7523`, so the extension won't find it.
-
-Open `ebb_serial.py` in a text editor and find the `findPort()` function. Add CH340
-detection. Look for a section that checks USB vendor/product IDs and add:
-
-```python
-# CH340 USB-serial adapter (Arduino clone)
-if port.vid == 0x1A86 and port.pid == 0x7523:
-    return port.device
+```
+ebb_serial.py        ← patched for CH340 detection
+ebb_motion.py
+plot_utils.py
+eggbot.py
+eggbot.inx
+eggbot_conf.py
+eggbot_hatch.py
+eggbot_hatch.inx
+eggbot_presethatch.py
+eggbot_presethatch.inx
+eggbot_reorder.py
+eggbot_reorder.inx
+eggbot_scanlinux.py
+launch_webbrowser.py
 ```
 
-Or look for string matching on the port description and add `"CH340"` to the list
-of recognized names:
+> The `ebb_serial.py` in this project is **already patched** to detect CH340 boards
+> (VID:PID `1A86:7523`) and has an increased serial timeout (5 seconds) to handle
+> the CH340 reset delay. You don't need to edit anything.
 
-```python
-if "CH340" in port.description:
-    return port.device
-```
-
-A pre-patched version is available in the `inkscape-extensions/` directory of this project.
-
-## Step 5: Test from Inkscape
+## 4. Verify Extension Installation
 
 1. Launch Inkscape
-2. Open a template SVG (e.g., from the `templates/` directory)
-3. Go to **Extensions → EggBot → EggBot Control**
-4. On the **Setup** tab, click **Toggle Pen** — the servo should move
-5. On the **Manual** tab, try small motor movements
+2. Go to **Extensions** menu
+3. You should see **EggBot** and **EggBot Contributed** submenus
 
-If the extension can't find the board, check:
-- Is the correct COM port visible in Device Manager?
-- Did you patch `ebb_serial.py`?
-- Is another program (Arduino IDE Serial Monitor, etc.) holding the port open?
+If the menus don't appear:
+- Check that the files are in the correct folder
+- Delete any `.pyc` files in the extensions folder
+- Restart Inkscape
 
-## Servo Position Tuning
+## 5. Test Connection
 
-The pen up/down positions almost certainly need adjustment for your specific hardware.
-In the EggBot Control dialog:
+1. Plug in your EggBot (USB + 12V power)
+2. Open **Extensions → EggBot → EggBot Control...**
+3. Go to the **Setup** tab
+4. Set "Action on Apply" to **Toggle pen up/down**
+5. Click **Apply**
+
+If it connects without errors, you're good. (The servo won't move if it's not
+installed or configured yet — that's OK.)
+
+### Troubleshooting Connection Issues
+
+| Problem | Solution |
+|---------|----------|
+| "No EBB found" | Check COM port in Device Manager. Close Arduino IDE / Serial Monitor. |
+| Python import error | A file is missing from the extensions folder. Check the list above. |
+| Timeout / no response | The board may need a reset. Unplug USB, wait 5 seconds, reconnect. |
+
+## 6. Test Motors
+
+1. In EggBot Control, go to the **Manual** tab
+2. Try **Walk egg motor** — the rotation motor should turn
+3. Try **Walk pen motor** — the pen arm should move
+4. Test both positive and negative directions
+
+> **Safety:** The pen arm has physical stops. Start with small step counts
+> and make sure the arm is centered before running large moves or plots.
+
+## 7. Run Your First Plot
+
+1. **File → Open** a template SVG:
+   - `templates/EggBotTemplate.svg` — blank 3200×800 canvas
+   - `templates/helloworld.svg` — simple text
+   - `templates/examples/Geometric Eggs/diagonals-efficient.svg` — continuous pattern
+   - `templates/examples/Getting Started/smiley_tut.svg` — smiley face tutorial
+
+2. If Inkscape shows a **DPI scaling popup**, choose to **scale to 96 DPI**
+
+3. Go to **Extensions → EggBot → EggBot Control...**
+
+4. On the **Plot** tab, click **Apply**
+
+5. The motors will trace the pattern. Watch for:
+   - Smooth movement (no grinding or skipping)
+   - The pen arm staying within its physical range
+   - Full rotation completing without stalling
+
+6. **After plotting:** Go to the **Setup** tab, set action to **Turn off motors**,
+   click Apply. (Or wait 60 seconds — the firmware auto-disables motors after
+   1 minute of inactivity.)
+
+## 8. EggBot Control Tabs Reference
+
+| Tab | Purpose |
+|-----|---------|
+| **Plot** | Plot the current SVG document |
+| **Setup** | Pen up/down positions, toggle pen, disable motors |
+| **Manual** | Walk motors by step count (for positioning and testing) |
+| **Timing** | Adjust pen-up and pen-down travel speeds |
+| **Options** | Layer selection, plot direction, auto-rotate |
+
+## 9. Servo Position Tuning (When Servo is Installed)
+
+In the **Setup** tab:
 
 - **Pen up position**: Start with 70, increase if pen doesn't lift clear
 - **Pen down position**: Start with 40, decrease if pen doesn't touch surface
-- **Pen lift speed**: Start with 150
 
-Use the **Toggle Pen** button to test positions interactively.
+Use **Toggle pen up/down** to test positions interactively. Adjust until:
+- Pen up lifts the pen clearly off the surface
+- Pen down presses the pen gently against the object
+- The transitions are smooth (no slamming or buzzing)
+
+## 10. Creating Your Own Designs
+
+1. Open `templates/EggBotTemplate.svg` (3200×800 pixel canvas)
+2. The canvas represents the full surface of the egg/ball:
+   - **Width (3200px)** = one full rotation
+   - **Height (800px)** = pen arm travel range
+3. Draw with **paths** (not filled shapes) — the EggBot traces outlines only
+4. Use **Extensions → EggBot Contributed** for fills:
+   - **Hatch Fill** — fills closed shapes with parallel lines
+   - **Preset Hatch** — quick hatch fill presets
+5. For text, convert to paths first: **Path → Object to Path**
+
+> **Tip:** The `templates/examples/` folder has 156 ready-to-plot designs
+> organized by category (holidays, geometric patterns, general art).

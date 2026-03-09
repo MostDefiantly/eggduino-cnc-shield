@@ -54,7 +54,23 @@ MS1  MS2  MS3    Mode
  ■    ■    ■     1/16 step  ← install all three
 ```
 
+## Features
+
+- **EBB Protocol Emulation** — compatible with standard EggBot Inkscape extensions
+- **CNC Shield V3 pin mapping** — servo on SpnEn (D12), motors on X/Y slots
+- **Motor auto-timeout** — stepper motors automatically disable after 60 seconds
+  of inactivity to prevent overheating (configurable in `config.h`)
+- **CH340 support** — patched Inkscape extensions detect CH340 USB-serial adapters
+- **156 example SVGs** — holidays, geometric patterns, TSP art, and more
+- **Diagnostic tool** — Python script to verify hardware before using Inkscape
+
 ## Quick Start
+
+### 0. Assemble Hardware
+
+See [docs/hardware-assembly.md](docs/hardware-assembly.md) for complete assembly
+instructions including A4988 orientation, microstepping jumpers, servo wiring,
+and current limit tuning.
 
 ### 1. Upload Firmware
 
@@ -93,6 +109,16 @@ See [docs/inkscape-setup.md](docs/inkscape-setup.md) for detailed instructions.
 ## Troubleshooting
 
 See [docs/troubleshooting.md](docs/troubleshooting.md) for common issues and solutions.
+
+## Firmware Configuration
+
+Key settings in `firmware/EggDuino/config.h`:
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `SERVO_PIN` | 12 | Pen lift servo (SpnEn header) |
+| `MOTOR_TIMEOUT_MS` | 60000 | Auto-disable motors after 60s idle (0 = off) |
+| `X_ENABLE_PIN` / `Y_ENABLE_PIN` | 8 | Shared enable pin (active LOW) |
 
 ## Project Structure
 
