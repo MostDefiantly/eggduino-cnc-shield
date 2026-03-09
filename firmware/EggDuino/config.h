@@ -34,3 +34,6 @@
 #define PRG_BUTTON_PIN A0       // PRG / abort button
 #define PEN_TOGGLE_BUTTON_PIN A1 // pen up/down toggle button
 #define MOTORS_BUTTON_PIN A2     // motors enable/disable button
+
+// Auto-disable motors after this many milliseconds of inactivity (0 = disabled)
+#define MOTOR_TIMEOUT_MS 60000  // 60 seconds

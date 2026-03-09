@@ -19,6 +19,7 @@ EBBHardware::EBBHardware(Stream& stream)
     , mServoRateDown(0)
     , mMotorEnabled(false)
     , mPrgButtonState(false)
+    , mLastActivityMs(0)
 #ifdef PRG_BUTTON_PIN
     , mPrgButtonToggle(PRG_BUTTON_PIN)
 #endif
@@ -77,6 +78,13 @@ void EBBHardware::processEvents()
 
     mPenMotor.update();
     mRotMotor.update();
+
+#if MOTOR_TIMEOUT_MS > 0
+    if (mMotorEnabled && (millis() - mLastActivityMs >= MOTOR_TIMEOUT_MS)) {
+        enableMotor(0, false);
+        enableMotor(1, false);
+    }
+#endif
 }
 
 void EBBHardware::enableMotor(int axis, bool state)
@@ -86,6 +94,9 @@ void EBBHardware::enableMotor(int axis, bool state)
     digitalWrite(pin, state ? LOW : HIGH);
 
     mMotorEnabled = state;
+    if (state) {
+        mLastActivityMs = millis();
+    }
 }
 
 void EBBHardware::stepperMove(int duration, int numPenSteps, int numRotSteps)
@@ -104,6 +115,7 @@ void EBBHardware::stepperMove(int duration, int numPenSteps, int numRotSteps)
     } else {
         mRotMotor.setTarget(numRotSteps, duration);
         mPenMotor.setTarget(numPenSteps, duration);
+        mLastActivityMs = millis();
     }
 }
 

@@ -97,3 +97,21 @@ If the motors skip steps during plotting, increase Vref slightly (up to 0.4V max
 - [ ] Servo connected to SpnEn header (not Z-axis)
 - [ ] 12V power polarity correct
 - [ ] Motors connected to X and Y terminals
+
+### 7. Optional: Reset Capacitor
+
+The CH340 USB chip resets the Arduino every time software opens the serial port.
+This causes a ~4 second delay and loses motor/pen state between operations.
+
+**Fix:** Place a **10µF electrolytic capacitor** between the **RESET** and **GND** pins
+on the Arduino (or CNC Shield header). The capacitor's **negative leg (–)** goes to GND.
+
+Benefits:
+- Eliminates 4-second reset delay on each Inkscape connection
+- Motors and pen state persist between Inkscape operations
+- More reliable serial communication
+
+> **Note:** With this capacitor installed, auto-reset during firmware upload is
+> disabled. To upload new firmware, **press the reset button manually** just as
+> the Arduino IDE starts uploading. Alternatively, wire a small switch in series
+> with the capacitor so you can bypass it for uploads.

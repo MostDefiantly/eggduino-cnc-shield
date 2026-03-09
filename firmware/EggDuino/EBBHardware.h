@@ -59,6 +59,8 @@ private:
 
     bool mPrgButtonState;
 
+    unsigned long mLastActivityMs;  // for motor auto-disable timeout
+
 // create Buttons
 #ifdef PRG_BUTTON_PIN
     Button mPrgButtonToggle;
