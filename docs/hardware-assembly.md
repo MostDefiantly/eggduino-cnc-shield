@@ -6,7 +6,7 @@
 |---|-----------|----------|-------|
 | 1 | Arduino Uno R3 (or CH340 clone) | 1 | |
 | 2 | CNC Shield V3 | 1 | Stacks on top of Arduino |
-| 3 | A4988 stepper driver module | 2 | Insert in X and Y slots |
+| 3 | A4988 stepper driver module | 2 | Pre-installed on CNC Shield (X and Y slots) |
 | 4 | NEMA 17 stepper motor | 2 | Egg rotation + pen arm |
 | 5 | 9g micro servo | 1 | Pen lift mechanism |
 | 6 | 12V 2A DC power adapter | 1 | Powers motors via CNC Shield |
@@ -18,36 +18,23 @@ and fasteners that come with the kit.
 
 ## Assembly Steps
 
-### 1. Install A4988 Drivers on CNC Shield
-
-Insert the two A4988 modules into the **X** and **Y** slots on the CNC Shield.
-
-**Orientation matters!** The A4988 trimpot (small potentiometer) should face the
-**outside edge** of the shield (away from the Arduino pin headers). Getting this
-backwards can destroy the driver.
-
-Install **all three microstepping jumper caps** under each A4988 module:
-
-```
-  [ MS1 ] [ MS2 ] [ MS3 ]    ← place jumper cap on each pair of pins
-  ═══════════════════════
-       A4988 module
-       (trimpot side)
-```
-
-### 2. Stack CNC Shield on Arduino
+### 1. Stack CNC Shield on Arduino
 
 Align the CNC Shield's pin headers with the Arduino Uno's sockets and press down
 firmly. All pins should be fully seated.
 
-### 3. Connect Stepper Motors
+### 2. Connect Stepper Motors
 
 - **Egg rotation motor** → X axis terminals (4-pin connector on CNC Shield)
 - **Pen arm motor** → Y axis terminals
 
 If a motor vibrates but doesn't spin, swap the middle two wires in the connector.
 
-### 4. Connect Servo
+> ⚠️ **Never disconnect or reconnect motor cables while the CNC Shield is powered
+> (12V connected).** The A4988 drivers will be destroyed by the voltage spike from
+> an open motor coil under load. Always unplug 12V power first.
+
+### 3. Connect Servo
 
 Wire the servo to the **SpnEn** header on the CNC Shield:
 
@@ -61,6 +48,14 @@ GND (brown)   Pin closest to Arduino (GND)
 
 > ⚠️ Do NOT connect the servo to the Z-axis stepper header — it uses different
 > pins and the servo won't work there.
+
+### 4. Verify Before Powering On
+
+- [ ] A4988 modules oriented correctly (trimpots facing outward)
+- [ ] All 6 microstepping jumpers installed (3 under X slot, 3 under Y slot)
+- [ ] Servo connected to SpnEn header (not Z-axis)
+- [ ] Motors connected to X and Y terminals
+- [ ] Motor cables secure — never hot-swap them while 12V is connected
 
 ### 5. Connect Power
 
@@ -89,14 +84,6 @@ If the motors skip steps during plotting, increase Vref slightly (up to 0.4V max
 
 > ⚠️ Small adhesive heatsinks on the A4988 modules are recommended even after tuning.
 > They are included with some kits; if not, they cost ~$1 for a pack of 10.
-
-### 6. Verify Before Powering On
-
-- [ ] A4988 modules oriented correctly (trimpots facing outward)
-- [ ] All 6 microstepping jumpers installed (3 under X slot, 3 under Y slot)
-- [ ] Servo connected to SpnEn header (not Z-axis)
-- [ ] 12V power polarity correct
-- [ ] Motors connected to X and Y terminals
 
 ### 7. Optional: Reset Capacitor
 
