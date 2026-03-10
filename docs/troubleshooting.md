@@ -77,6 +77,18 @@ If the egg rotates the wrong way or the pen arm moves backward:
 1. Microstepping: all three jumpers must be installed for 1/16 mode (3200 steps/rev)
 2. If using custom step counts, adjust `STEP_SCALE` in `eggbot_conf.py`
 3. Verify the SVG document size matches the EggBot template (3200 × 800 units)
+4. If you upgraded stepper drivers, see [driver-upgrade.md](driver-upgrade.md) for
+   the correct `STEP_SCALE` and Vref values
+
+## Visible Stepping / Jagged Curves
+
+**Symptom:** Lines look like staircases instead of smooth curves, especially on the pen arm axis.
+
+**Solutions (in order of effort):**
+1. **Tune A4988 Vref** — the pen arm motor is very sensitive to current. Adjust in small
+   increments (0.01V at a time) between 0.2–0.3V until movement is smooth.
+2. **Upgrade stepper drivers** — DRV8825 (1/32 microstepping) gives 2× resolution and
+   noticeably smoother curves. See [driver-upgrade.md](driver-upgrade.md).
 
 ## Pen Drags / Doesn't Lift Cleanly
 
