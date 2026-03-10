@@ -19,9 +19,9 @@
 **Check:**
 1. Correct COM port? Run `python -m serial.tools.list_ports -v` to list ports
 2. Is Arduino IDE Serial Monitor open? Close it — only one program can use a COM port
-3. Correct firmware uploaded? Open Arduino IDE Serial Monitor at 9600 baud, type `v`
+3. Correct firmware uploaded? Open Arduino IDE Serial Monitor at 115200 baud, type `v`
    and press Enter — you should see `EBBv13_and_above...`
-4. Baud rate? Must be 9600 in both firmware and tools
+4. Baud rate? Must be 115200 in both firmware and tools
 
 ## Servo Doesn't Move
 

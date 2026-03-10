@@ -175,10 +175,10 @@ def disable_motors(ser):
 
 def run_diagnostics(port_name):
     """Run the full diagnostic sequence."""
-    print(f"Connecting to {port_name} at 9600 baud...")
+    print(f"Connecting to {port_name} at 115200 baud...")
 
     try:
-        ser = serial.Serial(port_name, 9600, timeout=2)
+        ser = serial.Serial(port_name, 115200, timeout=2)
     except serial.SerialException as e:
         print(f"ERROR: Could not open {port_name}: {e}")
         return False
@@ -197,7 +197,7 @@ def run_diagnostics(port_name):
         print("Possible causes:")
         print("  - Wrong firmware uploaded (or no firmware)")
         print("  - Wrong COM port")
-        print("  - Baud rate mismatch (should be 9600)")
+        print("  - Baud rate mismatch (should be 115200)")
         ser.close()
         return False
 
@@ -245,7 +245,7 @@ def interactive_mode(port_name):
     print("Type EBB commands (e.g., 'v', 'QP', 'TP', 'SM,1000,200,200')")
     print("Type 'quit' to exit\n")
 
-    ser = serial.Serial(port_name, 9600, timeout=2)
+    ser = serial.Serial(port_name, 115200, timeout=2)
     time.sleep(2)
     ser.reset_input_buffer()
 

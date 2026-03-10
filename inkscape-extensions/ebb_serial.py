@@ -72,7 +72,10 @@ def testPort( comPort ):
 	'''		
 	if comPort is not None:
 		try:
-			serialPort = serial.Serial( comPort, timeout=5.0 ) # Increased for CH340 clone boards
+			serialPort = serial.Serial( comPort, timeout=5.0, baudrate=115200 ) # 115200 for smoother movement; CH340 timeout kept at 5s
+			import time
+			time.sleep(2)  # CH340 clones need time after serial open for reset
+			serialPort.flushInput()
 			serialPort.write( 'v\r' )
 			strVersion = serialPort.readline()			
 			if strVersion and strVersion.startswith( 'EBB' ):

@@ -1,26 +1,43 @@
-// Servo test on pin D13 (SpnDir on CNC Shield V3).
-// LED uses pin 2 (X_STEP) for blink since 13 is now servo.
+// Servo sweep test on pin D12 (SpnEn on CNC Shield V3).
+// Does a slow 0->180->0 sweep so you can clearly see movement.
+// LED on pin 13 blinks each step for visual heartbeat.
 
 #include <Servo.h>
 
 Servo testServo;
+const int SERVO_PIN = 12;
 
 void setup() {
     Serial.begin(9600);
-    pinMode(2, OUTPUT);
+    pinMode(13, OUTPUT);
     delay(1000);
-    Serial.println("=== SERVO TEST: Pin D13 (SpnDir) ===");
-    testServo.attach(13);
+    Serial.println("=== SERVO TEST: Pin D12 (SpnEn) ===");
+    Serial.println("Sweeping 0 -> 180 -> 0 degrees in 10-degree steps");
+    testServo.attach(SERVO_PIN);
+    testServo.write(90);
+    delay(500);
 }
 
 void loop() {
-    digitalWrite(2, HIGH);
-    Serial.println("-> 0 degrees");
-    testServo.write(0);
-    delay(1000);
+    // Sweep up: 0 -> 180
+    for (int angle = 0; angle <= 180; angle += 10) {
+        testServo.write(angle);
+        Serial.print("-> ");
+        Serial.print(angle);
+        Serial.println(" degrees");
+        digitalWrite(13, angle % 20 == 0 ? HIGH : LOW);
+        delay(400);
+    }
+    delay(500);
 
-    digitalWrite(2, LOW);
-    Serial.println("-> 180 degrees");
-    testServo.write(180);
-    delay(1000);
+    // Sweep down: 180 -> 0
+    for (int angle = 180; angle >= 0; angle -= 10) {
+        testServo.write(angle);
+        Serial.print("-> ");
+        Serial.print(angle);
+        Serial.println(" degrees");
+        digitalWrite(13, angle % 20 == 0 ? HIGH : LOW);
+        delay(400);
+    }
+    delay(500);
 }

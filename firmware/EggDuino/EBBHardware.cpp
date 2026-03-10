@@ -12,9 +12,9 @@ EBBHardware::EBBHardware(Stream& stream)
     : EBBParser(stream)
     , mRotMotor(X_STEP_PIN, X_DIR_PIN)
     , mPenMotor(Y_STEP_PIN, Y_DIR_PIN)
-    , mPenState(false)
-    , mPenUpPos(DEFAULT_PULSE_WIDTH - 200) // can be overwritten from EBB-Command SC
-    , mPenDownPos(DEFAULT_PULSE_WIDTH) // can be overwritten from EBB-Command SC
+    , mPenState(true)
+    , mPenUpPos(1008)  // ~45° lift, corresponds to SC,4,12000 (overwritten by EEPROM on init)
+    , mPenDownPos(1769) // ~120° contact, corresponds to SC,5,22000 (overwritten by EEPROM on init)
     , mServoRateUp(0)
     , mServoRateDown(0)
     , mMotorEnabled(false)
