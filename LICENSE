@@ -40,14 +40,13 @@ their own license terms:
    Source: https://github.com/evil-mad/plotink
 
 3. EggDuino Firmware (firmware/EggDuino/)
-   Based on work by cocktailyogi and the EggDuino community
+   Copyright (c) cocktailyogi and contributors
+   License: MIT
    Source: https://github.com/cocktailyogi/EggDuino
-   Note: Original repository has no explicit license; used here in good
-   faith as an open-source community project. If the original author
-   specifies a license, this project will comply with those terms.
 
 4. EggDuino Modular Firmware Architecture (EBBParser/EBBHardware)
    Based on work by papabricole
+   License: MIT
    Source: https://github.com/papabricole/EggDuino
 
 5. VarSpeedServo Library (firmware/EggDuino/VarSpeedServo.h/.cpp)
