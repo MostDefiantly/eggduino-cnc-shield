@@ -1,21 +1,61 @@
-MIT License
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 2, June 1991
 
-Copyright (c) 2024 eggduino-cnc-shield contributors
+Copyright (C) 1989, 1991 Free Software Foundation, Inc.
+51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Everyone is permitted to copy and distribute verbatim copies
+of this license document, but changing it is not allowed.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+This project is licensed under the GNU General Public License v2 or later
+(GPL-2.0-or-later).
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+You may redistribute and/or modify this software under the terms of the
+GNU General Public License as published by the Free Software Foundation;
+either version 2 of the License, or (at your option) any later version.
+
+This software is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
+for more details.
+
+The full text of the GPL v2 is available at:
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+-----
+
+COMPONENT LICENSES
+
+This project incorporates code from several upstream projects, each with
+their own license terms:
+
+1. EggBot Inkscape Extensions (inkscape-extensions/)
+   Copyright (c) Evil Mad Scientist Laboratories
+   License: GPL v2+
+   Source: https://github.com/evil-mad/EggBot
+
+2. plotink Libraries (ebb_serial.py, ebb_motion.py, plot_utils.py)
+   Copyright (c) Evil Mad Scientist Laboratories
+   License: MIT
+   Source: https://github.com/evil-mad/plotink
+
+3. EggDuino Firmware (firmware/EggDuino/)
+   Based on work by cocktailyogi and the EggDuino community
+   Source: https://github.com/cocktailyogi/EggDuino
+   Note: Original repository has no explicit license; used here in good
+   faith as an open-source community project. If the original author
+   specifies a license, this project will comply with those terms.
+
+4. EggDuino Modular Firmware Architecture (EBBParser/EBBHardware)
+   Based on work by papabricole
+   Source: https://github.com/papabricole/EggDuino
+
+5. VarSpeedServo Library (firmware/EggDuino/VarSpeedServo.h/.cpp)
+   Copyright (c) 2009 Michael Margolis
+   Enhanced 2010 by Korman
+   Updated 2013 by Philip van Allen (pva)
+   License: LGPL v2.1+
+
+6. Diagnostics, documentation, CNC Shield V3 adaptation, and configuration
+   Copyright (c) 2024 eggduino-cnc-shield contributors
+   License: GPL v2+ (to match the most restrictive upstream component)

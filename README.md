@@ -131,16 +131,45 @@ eggduino-cnc-shield/
 └── docs/                 Setup guides and troubleshooting
 ```
 
-## Credits
+## Credits & Acknowledgments
 
-- **EBB Protocol & EggBot**: [Evil Mad Scientist](https://github.com/evil-mad/EggBot) (GPL)
-- **EggDuino firmware**: Based on work by [papabricole](https://github.com/papabricole) and
-  the EggDuino community, using the modular EBBParser/EBBHardware architecture
-- **VarSpeedServo library**: Michael Margolis, Korman, Philip van Allen (LGPL 2.1)
-- **CNC Shield adaptation**: This project
+This project stands on the shoulders of several open-source projects and their
+authors. Thank you to everyone who shared their work:
+
+- **[Evil Mad Scientist Laboratories](https://www.evilmadscientist.com/)** —
+  creators of the original [EggBot](https://egg-bot.com/) and the
+  [EBB protocol](http://www.schmalzhaus.com/EBB/). The
+  [Inkscape EggBot extensions](https://github.com/evil-mad/EggBot) and
+  [plotink libraries](https://github.com/evil-mad/plotink) (`ebb_serial.py`,
+  `ebb_motion.py`, `plot_utils.py`) are their work, adapted here for CH340
+  USB-serial boards.
+
+- **[cocktailyogi](https://github.com/cocktailyogi/EggDuino)** — the original
+  EggDuino firmware that proved an Arduino could emulate the EBB protocol and
+  work with the standard Inkscape extensions.
+
+- **[papabricole](https://github.com/papabricole/EggDuino)** — refactored
+  the EggDuino firmware into the clean modular architecture (EBBParser /
+  EBBHardware) that this project's firmware is based on.
+
+- **Michael Margolis, Korman, and Philip van Allen** — the
+  [VarSpeedServo](https://github.com/netlabtoolkit/VarSpeedServo) library
+  (LGPL 2.1+) bundled in the firmware for variable-speed pen lift control.
+
+- **[drzejkopf](https://www.thingiverse.com/thing:3547433)** — Thingiverse
+  build guide documenting CNC Shield V3 servo wiring (SpnEn header + separate
+  5V tap) that helped us get the hardware working.
+
+- **[LangdalP/plotcontrol](https://github.com/LangdalP/plotcontrol)** —
+  Python-based AxiDraw/EggBot controller, useful reference for alternative
+  host software.
 
 ## License
 
-Firmware: MIT License (see `firmware/EggDuino/LICENSE.md`)
-VarSpeedServo: LGPL 2.1
-Diagnostics and documentation: MIT License
+This project is licensed under the **GNU General Public License v2 or later**
+(GPL-2.0-or-later). See [LICENSE](LICENSE) for full details and per-component
+attribution.
+
+The GPL was chosen to match the upstream Inkscape EggBot extensions. In short:
+you are free to use, modify, and share this project, as long as you share your
+changes under the same license.
